@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+.cache/
+.pytest_cache/
+.gradio/
+models/
+outputs/
+*.wav
+*.safetensors
+*.onnx
