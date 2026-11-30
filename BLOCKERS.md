@@ -1,27 +1,24 @@
-# Inference Blocker Report
+# Vachik Inference Blocker — Exact Report
 
-The Vachik runtime package (`vachik`) is not available on public PyPI (HTTP 404).
-The model cards reference a placeholder source repository URL (`code-repo-url`),
-so no official inference implementation is publicly available.
+## Attempted
+- pip install vachik / vachik[bhava] -> HTTP 404 (no versions)
+- Hugging Face model repos contain only weights/config/tokenizer, no inference code
+- Searched HF Spaces for vachik -> only unrelated/paused space, no source
+- Direct ONNX graph inspection: encoder/decoder/conditioning/vocoder_step inputs/outputs known,
+  but full pipeline requires undocumented Telugu phone normalization, duration expansion,
+  KV-cache management, feat_sharpen conditioning, FARGAN vocoder state machine.
 
-## Missing
-- `vachik` Python package (provides text normalization, tokenizer orchestration, encoder/decoder/vocoder pipeline)
-- Official source repository URL
+## Exact missing components
+1. Official vachik Python source (text normalization, tokenizer orchestration, ONNX pipeline)
+2. Official source repository URL (placeholder "code-repo-url" in model cards)
 
-## Available artifacts
-- Spanda Telugu 5M ONNX files: encoder.onnx, decoder.onnx, conditioning.onnx, vocoder_step.onnx, config.json, tokenizer.json
-- Bhava 82M safetensors weights
+## Why cannot reconstruct reliably
+The tokenizer maps phones, but text->phone conversion rules (schwa deletion, nukta, etc.) are
+not documented in sufficient detail. Duration prediction expansion and decoder cache sequencing
+cannot be inferred from ONNX graphs alone. FARGAN vocoder step state management requires
+internal knowledge of memory/gru/frame_state semantics.
 
-## Possible solutions
-1. Obtain vachik source from VISWAM.AI directly.
-2. Reverse-engineer pipeline from config/tokenizer (significant effort, not feasible today).
-3. Use Hugging Face Inference Providers once supported (currently not deployed).
-
-KrishiVaani TTS service remains modular and ready for immediate integration when runtime is available.
-
-## Direct ONNX Investigation Result
-Inspected ONNX graphs (encoder/decoder/conditioning/vocoder_step) and config.
-Pipeline requires: Telugu phone tokenization, duration prediction & frame expansion,
-KV-cache management, feat_sharpen conditioning, FARGAN vocoder state machine.
-These preprocessing/inference orchestration details are not documented and
-cannot be reliably reconstructed without the vachik source. Infeasible within timebox.
+## Remaining alternatives
+- Obtain vachik source directly from VISWAM.AI
+- Wait for HF Inference Providers support (not yet deployed)
+- Use model card's documented install once package published
