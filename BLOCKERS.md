@@ -18,3 +18,10 @@ so no official inference implementation is publicly available.
 3. Use Hugging Face Inference Providers once supported (currently not deployed).
 
 KrishiVaani TTS service remains modular and ready for immediate integration when runtime is available.
+
+## Direct ONNX Investigation Result
+Inspected ONNX graphs (encoder/decoder/conditioning/vocoder_step) and config.
+Pipeline requires: Telugu phone tokenization, duration prediction & frame expansion,
+KV-cache management, feat_sharpen conditioning, FARGAN vocoder state machine.
+These preprocessing/inference orchestration details are not documented and
+cannot be reliably reconstructed without the vachik source. Infeasible within timebox.
