@@ -354,4 +354,5 @@ with gr.Blocks(title="KrishiVaani — కృషివాణి") as demo:
     demo.load(fn=None, js="""() => { document.documentElement.classList.remove('kv-dark'); }""")
 
 if __name__ == "__main__":
-    demo.launch(css=CSS)
+    import os
+    demo.launch(css=CSS, share=os.getenv("GRADIO_SHARE", "0") == "1")
