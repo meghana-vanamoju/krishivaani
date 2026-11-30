@@ -1,3 +1,14 @@
+---
+title: KrishiVaani
+emoji: 🌾
+colorFrom: green
+colorTo: green
+sdk: gradio
+sdk_version: 6.32.0
+app_file: app.py
+pinned: false
+---
+
 # KrishiVaani
 
 KrishiVaani turns practical agricultural advice into Telugu speech using the
