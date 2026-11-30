@@ -11,7 +11,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from ..config import MAX_TEXT_CHARS
+from config import MAX_TEXT_CHARS
 
 VOWELS = {
     "అ": "a", "ఆ": "aa", "ఇ": "i", "ఈ": "ii", "ఉ": "u", "ఊ": "uu",

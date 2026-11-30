@@ -19,7 +19,7 @@ from typing import Any
 import numpy as np
 import onnxruntime as ort
 
-from .. import config
+import config
 from .phonemizer import phonemize
 
 

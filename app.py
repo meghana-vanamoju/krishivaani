@@ -1,6 +1,6 @@
 import gradio as gr
-from krishivaani.services.tts_service import get_service, VOICES
-from krishivaani.templates.advisories import list_categories, list_languages, get_advisories
+from services.tts_service import get_service, VOICES
+from templates.advisories import list_categories, list_languages, get_advisories
 import numpy as np, soundfile as sf, tempfile, os
 
 service = get_service()

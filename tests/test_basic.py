@@ -1,5 +1,5 @@
-from krishivaani.templates.advisories import list_languages, list_categories
-from krishivaani.services.tts_service import VOICES
+from templates.advisories import list_languages, list_categories
+from services.tts_service import VOICES
 
 def test_languages():
     langs = list_languages()

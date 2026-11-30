@@ -19,7 +19,7 @@ VOICES = {
 class TTSUnavailableError(Exception):
     pass
 
-from krishivaani.audio.vachik_runtime import runtime as _runtime
+from audio.vachik_runtime import runtime as _runtime
 
 class VachikTTSService:
     def is_available(self) -> bool:
