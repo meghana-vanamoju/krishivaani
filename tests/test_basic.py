@@ -10,4 +10,11 @@ def test_voices_coverage():
         assert l in VOICES
 
 def test_categories():
-    assert len(list_categories()) == 6
+    assert list_categories() == [
+        "Irrigation",
+        "Crop Care",
+        "Weather Precautions",
+        "Soil Health",
+        "Pest Awareness",
+        "Harvesting",
+    ]

@@ -8,6 +8,13 @@ ADVISORIES = {
 def get_advisories():
     return ADVISORIES
 def list_categories():
-    return ["Irrigation","Crop Management","Weather Precautions","Soil Health","Pest Awareness","Harvesting"]
+    return [
+        "Irrigation",
+        "Crop Care",
+        "Weather Precautions",
+        "Soil Health",
+        "Pest Awareness",
+        "Harvesting",
+    ]
 def list_languages():
     return ["Telugu","Hindi","English","Tamil","Kannada","Malayalam","Marathi","Bengali"]
