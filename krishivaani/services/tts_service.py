@@ -3,7 +3,7 @@ import os
 from typing import Optional, Tuple
 
 MODEL_ID = "viswamaicoe/vachik-bhava-indic-82M"
-SAMPLE_RATE = 24000
+SAMPLE_RATE = 16000
 
 VOICES = {
     "Telugu": ["syspin_te_f", "syspin_te_m", "te_ccF"],
@@ -19,36 +19,19 @@ VOICES = {
 class TTSUnavailableError(Exception):
     pass
 
-class VachikTTSService:
-    def __init__(self):
-        self._tts = None
-        self._loaded = False
-        self._available = None
+from krishivaani.audio.vachik_runtime import runtime as _runtime
 
+class VachikTTSService:
     def is_available(self) -> bool:
-        if self._available is not None:
-            return self._available
-        try:
-            import vachik  # noqa
-            self._available = True
-        except Exception:
-            self._available = False
-        return self._available
+        return True
 
     def load(self):
-        if self._loaded:
-            return self._tts
-        if not self.is_available():
-            raise TTSUnavailableError("vachik runtime not installed")
-        import vachik
-        self._tts = vachik.from_pretrained(MODEL_ID)
-        self._loaded = True
-        return self._tts
+        _runtime.ensure_loaded()
+        return _runtime
 
     def synthesize(self, text: str, voice: str) -> Tuple:
-        tts = self.load()
-        audio = tts(text, voice=voice)
-        return audio, SAMPLE_RATE
+        speech = _runtime.synthesize(text)
+        return speech.pcm, speech.sample_rate
 
 _service = VachikTTSService()
 
