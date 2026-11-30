@@ -22,3 +22,6 @@ internal knowledge of memory/gru/frame_state semantics.
 - Obtain vachik source directly from VISWAM.AI
 - Wait for HF Inference Providers support (not yet deployed)
 - Use model card's documented install once package published
+
+## Deployment Blocker
+Hugging Face Spaces creation returned 402 Payment Required: hosting Gradio Spaces on cpu-basic requires HF PRO subscription.
