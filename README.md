@@ -6,7 +6,7 @@ KrishiVaani is a Telugu agricultural text-to-speech application designed to make
 
 The project demonstrates how regional language speech technologies can be applied to real-world challenges in agriculture and digital accessibility.
 
-**Live Demo:** [KrishiVaani](https://f6b3044112762ae0dd.gradio.live)
+**Live Demo:** [KrishiVaani]([https://f6b3044112762ae0dd.gradio.live](https://krishivaani-j4c9.onrender.com/))
 
 **Source Repository:** [KrishiVaani — Swecha GitLab](https://code.swecha.org/Meghana_Vanamoju/krishivaani)
 
